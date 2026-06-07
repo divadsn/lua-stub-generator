@@ -1,0 +1,27 @@
+[project]
+name = "lua-stub-generator"
+version = "0.1.0"
+description = "Generate Lua stub files for 3rd party developers"
+readme = "README.md"
+requires-python = ">=3.12"
+authors = [
+    { name = "David Sn", email = "divad.nnamtdeis@gmail.com" },
+]
+license = { file = "LICENSE" }
+dependencies = []
+
+[project.scripts]
+lua-stub-gen = "lua_stub_generator.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["lua_stub_generator*"]
+
+[dependency-groups]
+dev = ["ruff"]
+
+[tool.ruff]
+line-length = 130
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
